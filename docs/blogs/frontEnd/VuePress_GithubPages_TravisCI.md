@@ -1,6 +1,7 @@
 ---
 title: 创建 VuePress + GithubPages + TravisCI 在线文档
 date: 2020-03-16
+permalink: /views/frontEnd/VuePress_GithubPages_TravisCI.html
 sidebar: "auto"
 categories:
   - 前端

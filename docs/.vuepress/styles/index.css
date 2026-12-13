@@ -1,0 +1,18 @@
+/* Keep Reco's gradients, but use a cool blue-green palette instead of red-purple. */
+html body .banner-brand__wrapper .banner-brand__content .title {
+  background-image: linear-gradient(to right, #4285f4, #00a896) !important;
+}
+
+html body .banner-brand__wrapper .banner-brand__content .description {
+  text-align: center !important;
+}
+
+html body .magic-card::before {
+  background: radial-gradient(
+    200px circle at var(--x) var(--y),
+    #4285f4 0,
+    #00a896 50%,
+    transparent 100%
+  ) !important;
+}
+

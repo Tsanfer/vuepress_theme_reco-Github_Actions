@@ -1,7 +1,20 @@
 ---
 home: true
-bgImage: "/background.svg"
-bgImageStyle: { height: "350px" }
+modules:
+  - BannerBrand
+  - Blog
+  - Footer
+bannerBrand:
+  title: "Tsanfer's Blog"
+  description: "网络空间无限宽广"
+  bgImage: "/background.svg"
+  bgImageStyle: { height: "350px" }
+footer:
+  record: "蜀ICP备20005033号-2"
+  recordLink: "https://beian.miit.gov.cn/"
+  cyberSecurityRecord: "川公网安备51110202002360号"
+  cyberSecurityLink: "http://www.beian.gov.cn/"
+  startYear: 2020
 ---
 
 <!--

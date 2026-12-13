@@ -1,0 +1,18 @@
+diff --git a/node_modules/vuepress-theme-reco/lib/client/components/Page/index.vue b/node_modules/vuepress-theme-reco/lib/client/components/Page/index.vue
+index f0f331a..6d6378b 100644
+--- a/node_modules/vuepress-theme-reco/lib/client/components/Page/index.vue
++++ b/node_modules/vuepress-theme-reco/lib/client/components/Page/index.vue
+@@ -49,13 +49,6 @@ const title = computed(
+     || ''
+ )
+ 
+-const sticky = computed(
+-  () => page?.value?.frontmatter?.sticky
+-    || ''
+-)
+-
+-console.log(111, sticky)
+-
+ // 是否显示评论
+ const shouldHideComments = computed(() => {
+   const { hideComments: hideCommentsInSinglePage } = page?.value?.frontmatter

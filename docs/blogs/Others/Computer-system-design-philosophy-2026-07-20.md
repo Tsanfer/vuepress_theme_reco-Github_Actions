@@ -1,6 +1,7 @@
 ---
 title: 没有完美的系统：辩证法视角下的计算机架构演进与实践论
 date: 2026-07-20
+permalink: /views/Others/Computer-system-design-philosophy-2026-07-20.html
 sidebar: "auto"
 categories:
   - 其他

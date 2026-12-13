@@ -1,6 +1,7 @@
 ---
 title: vuepress-theme-reco + Github Actions 搭建静态博客，自动构建部署到第三方服务器
 date: 2020-03-21
+permalink: /views/frontEnd/vuepress_theme_reco-Github_Actions.html
 sidebar: "auto"
 categories:
   - 前端

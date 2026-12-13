@@ -1,6 +1,7 @@
 ---
 title: 使用 Cheat Engine 修改 Kingdom Rush 中的金钱、生命、星
 date: 2022-06-20
+permalink: /views/Hack/Cheat_engine-Kingdom_rush.html
 categories:
   - Hack
 tags:

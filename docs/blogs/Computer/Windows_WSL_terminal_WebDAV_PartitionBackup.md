@@ -1,6 +1,7 @@
 ---
 title: Windows 重装系统，配置 WSL，美化终端，部署 WebDAV 服务器，并备份系统分区
 date: 2022-01-09
+permalink: /views/Computer/Windows_WSL_terminal_WebDAV_PartitionBackup.html
 sidebar: "auto"
 categories:
   - 计算机

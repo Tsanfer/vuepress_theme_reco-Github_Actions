@@ -1,6 +1,7 @@
 ---
 title: 设置嵌入式Linux开发板的NFS服务，开机自动挂载NFS服务
 date: 2020-03-03
+permalink: /views/MCU/Linux_board_NFS.html
 sidebar: "auto"
 categories:
   - MCU

@@ -1,6 +1,7 @@
 ---
 title: 创建Sphinx + GitHub + ReadtheDocs托管文档
 date: 2020-03-07
+permalink: /views/frontEnd/Sphinx_GitHub_ReadtheDocs.html
 sidebar: "auto"
 categories:
   - 前端

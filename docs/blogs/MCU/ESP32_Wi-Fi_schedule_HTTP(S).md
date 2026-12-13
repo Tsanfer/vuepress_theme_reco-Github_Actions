@@ -1,6 +1,7 @@
 ---
 title: 使用 vscode 简单配置 ESP32 连接 Wi-Fi 每日定时发送 HTTP 和 HTTPS 请求
 date: 2024-11-07
+permalink: /views/MCU/ESP32_Wi-Fi_schedule_HTTP(S).html
 sidebar: "auto"
 categories:
   - MCU

@@ -1,6 +1,7 @@
 ---
 title: 使用 Frp 和 Docker 通过远程桌面和 SSH 来远程控制 Windows（反向代理）
 date: 2022-01-18
+permalink: /views/Tool/Frp_Docker_SSH_RDP.html
 sidebar: "auto"
 categories:
   - 工具

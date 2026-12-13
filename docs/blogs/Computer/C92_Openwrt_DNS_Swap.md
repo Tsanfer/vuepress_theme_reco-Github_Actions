@@ -1,6 +1,7 @@
 ---
 title: 升腾C92 刷 OpenWrt 作旁路由设置 DNS 服务、扩容分区、设置 swap
 date: 2024-02-04
+permalink: /views/Computer/C92_Openwrt_DNS_Swap.html
 sidebar: "auto"
 categories:
   - 计算机
