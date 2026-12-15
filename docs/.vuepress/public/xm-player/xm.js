@@ -963,10 +963,14 @@ function load(arrayBuf) {
   return true;
 }
 
-var jsNode, gainNode;
+var jsNode, gainNode, processorGainNode;
 function resetAudioProcessor() {
   if (!player.audioctx || !gainNode) return;
   if (jsNode) {
+    // Disconnecting a ScriptProcessor alone can leave its already-rendered
+    // buffer audible after a seek. Silence its own output path immediately.
+    processorGainNode.gain.setValueAtTime(0, player.audioctx.currentTime);
+    processorGainNode.disconnect();
     jsNode.disconnect();
     jsNode.onaudioprocess = null;
   }
@@ -976,7 +980,9 @@ function resetAudioProcessor() {
     jsNode = player.audioctx.createScriptProcessor(16384, 0, 2);
   }
   jsNode.onaudioprocess = audio_cb;
-  if (player.playing) jsNode.connect(gainNode);
+  processorGainNode = player.audioctx.createGain();
+  processorGainNode.connect(gainNode);
+  if (player.playing) jsNode.connect(processorGainNode);
 }
 
 function setVolume(value) {
@@ -1007,7 +1013,7 @@ function play() {
     // put paused events back into action, if any
     if (XMView.resume) XMView.resume();
     // start playing
-    jsNode.connect(gainNode);
+    jsNode.connect(processorGainNode);
 
     // hack to get iOS to play anything
     var temp_osc = player.audioctx.createOscillator();
@@ -1021,7 +1027,7 @@ function play() {
 
 function pause() {
   if (player.playing) {
-    jsNode.disconnect(gainNode);
+    jsNode.disconnect(processorGainNode);
     if (XMView.pause) XMView.pause();
   }
   player.playing = false;
@@ -1029,7 +1035,7 @@ function pause() {
 
 function stop() {
   if (player.playing) {
-    jsNode.disconnect(gainNode);
+    jsNode.disconnect(processorGainNode);
     player.playing = false;
   }
   player.cur_pat = -1;
