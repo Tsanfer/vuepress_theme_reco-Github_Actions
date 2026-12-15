@@ -255,7 +255,7 @@ function nextRow() {
 
     // special handling for portamentos: don't trigger the note
     if (ch.effect == 3 || ch.effect == 5 || r[i][2] >= 0xf0) {
-      if (r[i][0] != -1) {
+      if (r[i][0] != -1 && ch.samp) {
         ch.periodtarget = periodForNote(ch, ch.note);
       }
       triggernote = false;
@@ -293,6 +293,25 @@ function nextRow() {
   }
 }
 
+function createChannelInfo(number, mute) {
+  return {
+    number: number,
+    filterstate: new Float32Array(3),
+    vol: 0,
+    pan: 128,
+    period: 1920 - 48*16,
+    vL: 0, vR: 0,
+    vLprev: 0, vRprev: 0,
+    mute: mute || 0,
+    volE: 0, panE: 0,
+    retrig: 0,
+    vibratopos: 0,
+    vibratodepth: 1,
+    vibratospeed: 1,
+    vibratotype: 0,
+  };
+}
+
 function seekToPosition(songpos, row) {
   var orders = player.xm.songpats;
   var patterns = player.xm.patterns;
@@ -302,6 +321,18 @@ function seekToPosition(songpos, row) {
   var pattern = orders[songpos];
   if (!patterns[pattern] || !patterns[pattern].length) return false;
   row = Math.max(0, Math.min(patterns[pattern].length - 1, Math.floor(row)));
+
+  // A seek starts with fresh voices. Otherwise channels without a new note
+  // keep mixing their pre-seek samples, envelopes and filter tails.
+  for (var i = 0; i < player.xm.nchan; i++) {
+    var oldChannel = player.xm.channelinfo[i];
+    player.xm.channelinfo[i] = createChannelInfo(i, oldChannel && oldChannel.mute);
+  }
+  player.xm.tempo = player.xm.initialTempo;
+  player.xm.bpm = player.xm.initialBpm;
+  player.xm.global_volume = player.max_global_volume;
+  if (XMView.stop) XMView.stop();
+  resetAudioProcessor();
 
   player.cur_songpos = songpos;
   player.cur_pat = pattern;
@@ -725,28 +756,15 @@ function load(arrayBuf) {
   player.xm.flags = dv.getUint16(0x4a, true);
   player.xm.tempo = dv.getUint16(0x4c, true);
   player.xm.bpm = dv.getUint16(0x4e, true);
+  player.xm.initialTempo = player.xm.tempo;
+  player.xm.initialBpm = player.xm.bpm;
   player.xm.channelinfo = [];
   player.xm.global_volume = player.max_global_volume;
 
   var i, j, k;
 
   for (i = 0; i < player.xm.nchan; i++) {
-    player.xm.channelinfo.push({
-      number: i,
-      filterstate: new Float32Array(3),
-      vol: 0,
-      pan: 128,
-      period: 1920 - 48*16,
-      vL: 0, vR: 0,   // left right volume envelope followers (changes per sample)
-      vLprev: 0, vRprev: 0,
-      mute: 0,
-      volE: 0, panE: 0,
-      retrig: 0,
-      vibratopos: 0,
-      vibratodepth: 1,
-      vibratospeed: 1,
-      vibratotype: 0,
-    });
+    player.xm.channelinfo.push(createChannelInfo(i, 0));
   }
   xmLog("header len " + hlen);
 
@@ -946,6 +964,21 @@ function load(arrayBuf) {
 }
 
 var jsNode, gainNode;
+function resetAudioProcessor() {
+  if (!player.audioctx || !gainNode) return;
+  if (jsNode) {
+    jsNode.disconnect();
+    jsNode.onaudioprocess = null;
+  }
+  if (player.audioctx.createScriptProcessor === undefined) {
+    jsNode = player.audioctx.createJavaScriptNode(16384, 0, 2);
+  } else {
+    jsNode = player.audioctx.createScriptProcessor(16384, 0, 2);
+  }
+  jsNode.onaudioprocess = audio_cb;
+  if (player.playing) jsNode.connect(gainNode);
+}
+
 function setVolume(value) {
   value = Math.max(0, Math.min(1, Number(value)));
   if (!isFinite(value)) return;
@@ -963,14 +996,9 @@ function init() {
     player.audioctx = new audioContext();
     gainNode = player.audioctx.createGain();
     gainNode.gain.value = player.volume === undefined ? 0.3 : player.volume;
+    gainNode.connect(player.audioctx.destination);
   }
-  if (player.audioctx.createScriptProcessor === undefined) {
-    jsNode = player.audioctx.createJavaScriptNode(16384, 0, 2);
-  } else {
-    jsNode = player.audioctx.createScriptProcessor(16384, 0, 2);
-  }
-  jsNode.onaudioprocess = audio_cb;
-  gainNode.connect(player.audioctx.destination);
+  resetAudioProcessor();
 }
 
 player.playing = false;
